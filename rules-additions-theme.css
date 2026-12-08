@@ -1,0 +1,26 @@
+/* Keep the new deadline and search views in the site's shared dark palette. */
+.site-tabs{background:#0e1b23;border-color:var(--line)}
+.site-tabs a{color:#a4b6bc}
+.site-tabs a[aria-current=page]{color:#ffc293;border-color:var(--orange)}
+.deadlines-hero{background:#152732;border-bottom:1px solid var(--line)}
+.deadlines-hero h1{color:var(--ink);font-family:'Space Grotesk',sans-serif;font-weight:600}
+.deadlines-hero p,.deadlines-meta{color:var(--muted)}
+.deadlines-controls{background:#101e26;border-color:var(--line)}
+.deadlines-controls select{background:#101e26;color:var(--ink);border-color:#4a626b}
+.deadlines-controls label,.deadline-source{color:var(--muted)}
+.deadlines-active #update-open{display:none}
+.deadlines-content{background:#12212a}
+.deadline-list,.deadline-row{border-color:var(--line)}
+.deadline-date span,.deadline-cancel span{color:#a4b6bc}
+.deadline-date strong,.deadline-cancel strong,.deadline-detail h2{color:var(--ink)}
+.deadline-tags span{background:#20353e;color:#bdd0d1}
+.deadline-tags .required{background:#493226;color:#ffc293}
+.deadline-tags .gfr{background:#4b3421;color:#ffd19b}
+.deadline-legend{background:#1b3039;color:#c8d5d6;border:1px solid var(--line)}
+.deadline-legend h2{color:var(--ink)}
+.deadline-empty{color:var(--muted)}
+.search-hit{background:#101e26;border-color:var(--line);color:var(--ink)}
+.search-hit:hover,.search-hit:focus-visible{background:#293b43}
+.search-hit-code{color:#ffc293}
+.search-hit-code small,.search-hit-preview,.search-no-results,.search-more{color:var(--muted)}
+.rules-reader .document .search-target{background:#493b28;box-shadow:0 0 0 7px #493b28}

@@ -1,0 +1,277 @@
+{
+  "source": "https://www.fsaeonline.com/Deadlines.aspx?seriesCode=FSAE",
+  "fetchedAt": "2026-12-08T02:14:42.092Z",
+  "timezone": "America/New_York",
+  "deadlines": [
+    {
+      "label": "2027 Tech - ETC - ETC Notice of Intent",
+      "competition": "Formula SAE 2027",
+      "due": "11/9/2026 11:59:59 PM",
+      "cancellation": "11/9/2026 11:59:59 PM",
+      "gfr": false,
+      "required": false,
+      "dailyPenalty": false
+    },
+    {
+      "label": "2027 Tech - Driverless - Driverless Notice of Intent",
+      "competition": "Formula SAE Electric 2027",
+      "due": "11/9/2026 11:59:59 PM",
+      "cancellation": "11/9/2026 11:59:59 PM",
+      "gfr": false,
+      "required": false,
+      "dailyPenalty": false
+    },
+    {
+      "label": "2027 Tech - ESF - Electric Systems Form * [R]",
+      "competition": "Formula SAE Electric 2027",
+      "due": "12/7/2026 11:59:59 PM",
+      "cancellation": "12/8/2026 11:59:59 PM",
+      "gfr": true,
+      "required": true,
+      "dailyPenalty": true
+    },
+    {
+      "label": "2027 Presentation Event - Round 1 - Presentation Concept - RFP Submission * [R]",
+      "competition": "Formula SAE 2027",
+      "due": "12/16/2026 11:59:59 PM",
+      "cancellation": "12/17/2026 11:59:59 PM",
+      "gfr": true,
+      "required": true,
+      "dailyPenalty": true
+    },
+    {
+      "label": "2027 Presentation Event - Round 1 - Presentation Concept - RFP Submission * [R]",
+      "competition": "Formula SAE Electric 2027",
+      "due": "12/16/2026 11:59:59 PM",
+      "cancellation": "12/17/2026 11:59:59 PM",
+      "gfr": true,
+      "required": true,
+      "dailyPenalty": true
+    },
+    {
+      "label": "Tech 2027 - SES * [R]",
+      "competition": "National",
+      "due": "1/11/2027 11:59:59 PM",
+      "cancellation": "1/12/2027 11:59:59 PM",
+      "gfr": true,
+      "required": true,
+      "dailyPenalty": true
+    },
+    {
+      "label": "2027 Tech - ETC - ETC Review Form",
+      "competition": "Formula SAE 2027",
+      "due": "2/1/2027 11:59:59 PM",
+      "cancellation": "2/2/2027 11:59:59 PM",
+      "gfr": false,
+      "required": false,
+      "dailyPenalty": false
+    },
+    {
+      "label": "2027 Tech - Driverless - Driverless System Officer",
+      "competition": "Formula SAE Electric 2027",
+      "due": "2/1/2027 11:59:59 PM",
+      "cancellation": "6/14/2027 11:59:59 PM",
+      "gfr": false,
+      "required": false,
+      "dailyPenalty": false
+    },
+    {
+      "label": "2027 Tech - ESF - ESO/ESA [R]",
+      "competition": "Formula SAE Electric 2027",
+      "due": "2/1/2027 11:59:59 PM",
+      "cancellation": "5/31/2027 11:59:59 PM",
+      "gfr": false,
+      "required": true,
+      "dailyPenalty": false
+    },
+    {
+      "label": "Fuel Order 2027 - Fuel Type Selection [R]",
+      "competition": "Formula SAE 2027",
+      "due": "3/1/2027 11:59:59 PM",
+      "cancellation": "3/2/2027 11:59:59 PM",
+      "gfr": false,
+      "required": true,
+      "dailyPenalty": false
+    },
+    {
+      "label": "2027 Tech - Driverless - DSF - Actuator Power Supply Schematic",
+      "competition": "Formula SAE Electric 2027",
+      "due": "3/1/2027 11:59:59 PM",
+      "cancellation": "3/2/2027 11:59:59 PM",
+      "gfr": false,
+      "required": false,
+      "dailyPenalty": false
+    },
+    {
+      "label": "2027 Tech - Driverless - DSF - Continuous Monitoring Flowchart",
+      "competition": "Formula SAE Electric 2027",
+      "due": "3/1/2027 11:59:59 PM",
+      "cancellation": "3/2/2027 11:59:59 PM",
+      "gfr": false,
+      "required": false,
+      "dailyPenalty": false
+    },
+    {
+      "label": "2027 Tech - Driverless - DSF - High Level Block Diagram",
+      "competition": "Formula SAE Electric 2027",
+      "due": "3/1/2027 11:59:59 PM",
+      "cancellation": "3/2/2027 11:59:59 PM",
+      "gfr": false,
+      "required": false,
+      "dailyPenalty": false
+    },
+    {
+      "label": "2027 Tech - Driverless - DSF - Mechanical Assembly Drawings",
+      "competition": "Formula SAE Electric 2027",
+      "due": "3/1/2027 11:59:59 PM",
+      "cancellation": "3/2/2027 11:59:59 PM",
+      "gfr": false,
+      "required": false,
+      "dailyPenalty": false
+    },
+    {
+      "label": "2027 Tech - Driverless - DSF - Pressure System Overview",
+      "competition": "Formula SAE Electric 2027",
+      "due": "3/1/2027 11:59:59 PM",
+      "cancellation": "3/2/2027 11:59:59 PM",
+      "gfr": false,
+      "required": false,
+      "dailyPenalty": false
+    },
+    {
+      "label": "2027 Tech - Driverless - DSF - Startup Checks Flowchart",
+      "competition": "Formula SAE Electric 2027",
+      "due": "3/1/2027 11:59:59 PM",
+      "cancellation": "3/2/2027 11:59:59 PM",
+      "gfr": false,
+      "required": false,
+      "dailyPenalty": false
+    },
+    {
+      "label": "2027 Presentation Event - Round 2 - Virtual Presentation Presenter Form [R]",
+      "competition": "Formula SAE 2027",
+      "due": "3/8/2027 11:59:59 PM",
+      "cancellation": "3/15/2027 11:59:59 PM",
+      "gfr": false,
+      "required": true,
+      "dailyPenalty": false
+    },
+    {
+      "label": "2027 Presentation Event - Round 2 - Virtual Presentation Presenter Form [R]",
+      "competition": "Formula SAE Electric 2027",
+      "due": "3/22/2027 11:59:59 PM",
+      "cancellation": "3/29/2027 11:59:59 PM",
+      "gfr": false,
+      "required": true,
+      "dailyPenalty": false
+    },
+    {
+      "label": "Design Event 2027 - Design 3-View Drawings * [R]",
+      "competition": "Formula SAE 2027",
+      "due": "3/29/2027 11:59:59 PM",
+      "cancellation": "3/30/2027 11:59:59 PM",
+      "gfr": true,
+      "required": true,
+      "dailyPenalty": true
+    },
+    {
+      "label": "Design Event 2027 - Design Briefing * [R]",
+      "competition": "Formula SAE 2027",
+      "due": "3/29/2027 11:59:59 PM",
+      "cancellation": "3/30/2027 11:59:59 PM",
+      "gfr": true,
+      "required": true,
+      "dailyPenalty": true
+    },
+    {
+      "label": "Design Event 2027 - Design Spec Sheet * [R]",
+      "competition": "Formula SAE 2027",
+      "due": "3/29/2027 11:59:59 PM",
+      "cancellation": "3/30/2027 11:59:59 PM",
+      "gfr": true,
+      "required": true,
+      "dailyPenalty": true
+    },
+    {
+      "label": "Online Cost Report * [R]",
+      "competition": "Formula SAE 2027",
+      "due": "4/5/2027 11:59:59 PM",
+      "cancellation": "4/6/2027 11:59:59 PM",
+      "gfr": true,
+      "required": true,
+      "dailyPenalty": true
+    },
+    {
+      "label": "Cost Event 2027 - Cost Scenario RFQ * [R]",
+      "competition": "Formula SAE 2027",
+      "due": "4/19/2027 11:59:59 PM",
+      "cancellation": "4/20/2027 11:59:59 PM",
+      "gfr": true,
+      "required": true,
+      "dailyPenalty": true
+    },
+    {
+      "label": "Design Event 2027 - Design 3-View Drawings * [R]",
+      "competition": "Formula SAE Electric 2027",
+      "due": "4/26/2027 11:59:59 PM",
+      "cancellation": "4/27/2027 11:59:59 PM",
+      "gfr": true,
+      "required": true,
+      "dailyPenalty": true
+    },
+    {
+      "label": "Design Event 2027 - Design Briefing * [R]",
+      "competition": "Formula SAE Electric 2027",
+      "due": "4/26/2027 11:59:59 PM",
+      "cancellation": "4/27/2027 11:59:59 PM",
+      "gfr": true,
+      "required": true,
+      "dailyPenalty": true
+    },
+    {
+      "label": "Design Event 2027 - Design Spec Sheet * [R]",
+      "competition": "Formula SAE Electric 2027",
+      "due": "4/26/2027 11:59:59 PM",
+      "cancellation": "4/27/2027 11:59:59 PM",
+      "gfr": true,
+      "required": true,
+      "dailyPenalty": true
+    },
+    {
+      "label": "Online Cost Report - EV * [R]",
+      "competition": "Formula SAE Electric 2027",
+      "due": "4/26/2027 11:59:59 PM",
+      "cancellation": "4/27/2027 11:59:59 PM",
+      "gfr": true,
+      "required": true,
+      "dailyPenalty": true
+    },
+    {
+      "label": "Cost Event 2027 - Cost Scenario RFQ * [R]",
+      "competition": "Formula SAE Electric 2027",
+      "due": "5/10/2027 11:59:59 AM",
+      "cancellation": "5/11/2027 11:59:59 AM",
+      "gfr": true,
+      "required": true,
+      "dailyPenalty": true
+    },
+    {
+      "label": "2027 Tech - ESF - Pre-Tech Tractive Battery Pack Inspection Video [R]",
+      "competition": "Formula SAE Electric 2027",
+      "due": "5/12/2027 11:59:59 PM",
+      "cancellation": "5/14/2027 11:59:59 PM",
+      "gfr": false,
+      "required": true,
+      "dailyPenalty": false
+    },
+    {
+      "label": "2027 Tech - Driverless - Driverless Status Video",
+      "competition": "Formula SAE Electric 2027",
+      "due": "5/26/2027 11:59:59 PM",
+      "cancellation": "5/26/2027 11:59:59 PM",
+      "gfr": false,
+      "required": false,
+      "dailyPenalty": false
+    }
+  ]
+}

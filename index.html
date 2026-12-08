@@ -8,10 +8,14 @@
   <title>FSAE 2027 Rules | Longhorn Racing</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="quick-ref.css">
+  <link rel="stylesheet" href="studio-theme.css">
+  <link rel="stylesheet" href="deadlines.css">
+  <link rel="stylesheet" href="search.css">
+  <link rel="stylesheet" href="rules-additions-theme.css">
   <script defer src="vendor/marked.umd.js"></script>
   <script defer src="vendor/purify.min.js"></script>
   <script defer src="app.js"></script>
-  <link rel="stylesheet" href="studio-theme.css">
+  <script defer src="deadlines.js"></script>
 </head>
 <body class="rules-reader">
   <div class="topline"></div>
@@ -19,11 +23,12 @@
     <div class="brand"><div class="brand-mark" aria-hidden="true">L<span>R</span></div><div><strong>LONGHORN RACING</strong><small>RULES REFERENCE · 2027</small></div></div>
     <div class="header-actions"><a class="studio-home" href="https://sida0.github.io/fsae-tools/">All tools</a><a class="source-link" href="https://github.com/ppmend/FSAE_RULES_2027" target="_blank" rel="noopener">Source repository</a><button id="update-open" class="update-button" type="button">Update rules</button></div>
   </header>
-  <div class="notice"><strong>Unofficial reference.</strong> Verify requirements against the current <a href="https://www.fsaeonline.com/cdsweb/gen/documentresources.aspx" target="_blank" rel="noopener">official SAE documents</a>. This reader is based on community-maintained Markdown.</div>
+  <div class="notice"><strong>Unofficial reference.</strong> Verify requirements against the current <a href="https://www.fsaeonline.com/cdsweb/gen/documentresources.aspx" target="_blank" rel="noopener">official SAE documents</a> and <a href="https://www.fsaeonline.com/Deadlines.aspx?seriesCode=FSAE" target="_blank" rel="noopener">deadlines</a>. Rules text is based on community-maintained Markdown.</div>
+  <nav class="site-tabs" aria-label="Reference views"><a id="rules-tab" href="?view=rules" aria-current="page">Rules reader</a><a id="deadlines-tab" href="?view=deadlines">Document deadlines</a></nav>
   <main class="layout">
     <aside class="sidebar" id="sidebar" aria-label="Rules navigation">
       <div class="sidebar-head"><span>RULEBOOK</span><button id="sidebar-close" type="button" aria-label="Close navigation">×</button></div>
-      <div class="sidebar-search"><label for="search">Search rules</label><input id="search" type="search" placeholder="Rule, phrase, section…" autocomplete="off"><kbd>/</kbd></div>
+      <div class="sidebar-search"><label for="search">Search rules</label><input id="search" type="search" placeholder="Rule number or phrase…" autocomplete="off" aria-controls="section-list"><kbd>/</kbd></div>
       <div class="filter-label">VEHICLE CLASS</div>
       <div class="class-tabs" role="group" aria-label="Vehicle class"><button type="button" data-class="combustion" aria-pressed="true">Combustion</button><button type="button" data-class="electric" aria-pressed="false">Electric</button><button type="button" data-class="all" aria-pressed="false">All</button></div>
       <div class="sort-row"><label for="sort">Sort sections</label><select id="sort"><option value="rulebook">Rulebook order</option><option value="az">A to Z</option></select></div>
@@ -31,12 +36,20 @@
       <div class="sidebar-foot"><span id="section-count"></span><span id="source-date"></span></div>
     </aside>
     <section class="main-column">
+      <div id="rules-view">
       <div class="mobile-nav"><button id="sidebar-open" type="button">Browse sections</button><span id="mobile-section"></span></div>
       <div class="hero"><div class="eyebrow">FORMULA SAE / 2027 RULES</div><h1>Built for the<br><em>details.</em></h1><p>Find the exact rule, move between sections, and keep the latest GitHub revision close at hand.</p><div class="hero-meta"><span><b id="doc-count">—</b> sections</span><span><b id="rule-count">—</b> numbered rules</span><span id="revision-label">Repository snapshot</span></div></div>
       <div class="content-toolbar"><div><span class="toolbar-kicker">NOW READING</span><strong id="current-title">Loading rules…</strong></div><div class="toolbar-actions"><button id="copy-link" type="button">Copy link</button><a id="view-source" href="https://github.com/ppmend/FSAE_RULES_2027" target="_blank" rel="noopener">View source</a></div></div>
       <div id="search-summary" class="search-summary" hidden></div>
       <article id="document" class="document" aria-live="polite"></article>
       <footer class="site-footer">Longhorn Racing inspired visual theme · Unofficial Formula SAE reference · <a href="https://www.fsaeonline.com/cdsweb/gen/documentresources.aspx" target="_blank" rel="noopener">Official documents</a></footer>
+      </div>
+      <section id="deadlines-view" class="deadlines-view" aria-labelledby="deadlines-title" hidden>
+        <div class="deadlines-hero"><div class="eyebrow">FORMULA SAE / 2027</div><h1 id="deadlines-title">Document deadlines.</h1><p>Every action deadline currently listed by FSAE, including required submissions, optional forms, and driverless items.</p><div class="deadlines-meta"><span id="deadline-count">Loading deadlines…</span><span id="deadline-updated"></span></div></div>
+        <div class="deadlines-controls"><label for="deadline-competition">Competition<select id="deadline-competition"><option value="all">All competitions</option><option value="Formula SAE 2027">Formula SAE (IC)</option><option value="Formula SAE Electric 2027">Formula SAE Electric</option></select></label><label for="deadline-search">Find a deadline<input id="deadline-search" type="search" placeholder="Search submissions…"></label><label class="deadline-required-filter"><input id="deadline-required" type="checkbox"> Required submissions only</label></div>
+        <div class="deadlines-content"><p class="deadline-source">All times are <strong>Eastern Time (ET)</strong>. Dates and requirements may change. <a href="https://www.fsaeonline.com/Deadlines.aspx?seriesCode=FSAE" target="_blank" rel="noopener">Check the live FSAE deadlines page ↗</a></p><div id="deadline-list" class="deadline-list" aria-live="polite"></div><p id="deadline-empty" class="deadline-empty" hidden>No deadlines match these filters.</p><div class="deadline-legend"><h2>SAE deadline notes</h2><p><strong>[R]</strong> Required document submission. <strong>GFR</strong> Grounds for Removal. <strong>*</strong> 20 penalty points accrue each day after the due date; submissions are not accepted after the cancellation date. National deadlines apply to both IC and EV. FSAE lists all dates in ET unless stated otherwise.</p><p>See rulebook <a href="?view=rules&section=PS">PS.3 Submission Penalties</a> for submission rules.</p></div></div>
+        <footer class="site-footer">Deadline data: <a href="https://www.fsaeonline.com/Deadlines.aspx?seriesCode=FSAE" target="_blank" rel="noopener">FSAEOnline</a> · Official page controls</footer>
+      </section>
     </section>
     <aside class="right-rail" aria-label="On this page"><div class="rail-title">ON THIS PAGE</div><nav id="outline"></nav><div class="rail-note">Use this reader for navigation. The official SAE documents control.</div></aside>
   </main>

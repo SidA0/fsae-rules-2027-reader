@@ -4,14 +4,14 @@
   const order = ['00','GR','AD','PS','V','F','T','VE','IC','EV','IN','S','D','D0','DA','DT','DO','DI','DS','DD'];
   const els = { list:$('section-list'), article:$('document'), outline:$('outline'), search:$('search'), sort:$('sort'), dialog:$('update-dialog'), status:$('update-status') };
   let data, activeId = 'GR', vehicleClass = 'combustion', query = '';
-  let ruleIndex = new Map(), currentQuickRef = null, quickTrigger = null;
+  let ruleIndex = new Map(), searchEntries = [], currentQuickRef = null, quickTrigger = null;
   const ruleCitation = /\b(?:GR|AD|PS|VE|IC|EV|IN|DA|DT|DO|DI|DS|DD|V|F|T|S|D)\.\d+(?:\.\d+)*(?:\.[a-z])?\b/g;
   const params = new URLSearchParams(location.search);
   if (params.get('section')) activeId = params.get('section').toUpperCase();
   if (['combustion','electric','all'].includes(params.get('class'))) vehicleClass = params.get('class');
 
   const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const plainText = s => s.replace(/<!--[^]*?-->/g,'').replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[[^\]]*\]\([^)]*\)/g,'').replace(/[#*`>|_]/g,' ');
+  const plainText = s => s.replace(/<!--[^]*?-->/g,'').replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[[^\]]*\]\([^)]*\)/g,'').replace(/<[^>]+>/g,' ').replace(/&(?:nbsp|amp|lt|gt);/gi,' ').replace(/[#*`>|_]/g,' ');
   const ruleCount = docs => docs.reduce((n,d) => n + (d.markdown.match(/\*\*[A-Z]{1,3}\.\d+(?:\.\d+)*\*\*/g) || []).length,0);
   const visibleForClass = d => vehicleClass === 'all' || d.id === '00' || d.group === 'main' && (vehicleClass === 'combustion' ? d.id !== 'EV' : d.id !== 'IC');
   const matches = d => !query || `${d.id} ${d.title} ${plainText(d.markdown)}`.toLowerCase().includes(query);
@@ -22,7 +22,7 @@
     const u = new URL(location.href); u.searchParams.set('section',activeId); u.searchParams.set('class',vehicleClass);
     history.replaceState(null,'',u);
   }
-  function choose(id) { closeQuick(false); activeId = id; saveUrl(); render(); window.scrollTo({top:0,behavior:'instant'}); $('sidebar').classList.remove('open'); }
+  function choose(id, code = null) { closeQuick(false); activeId = id; saveUrl(); render(); if (code) requestAnimationFrame(() => { const target=els.article.querySelector(`[data-rule-id="${code}"]`); target?.classList.add('search-target'); target?.scrollIntoView({block:'center',behavior:'smooth'}); }); else window.scrollTo({top:0,behavior:'instant'}); $('sidebar').classList.remove('open'); }
   function buildRuleIndex() {
     ruleIndex = new Map();
     for (const doc of data.docs) {
@@ -49,6 +49,7 @@
       }
       finish(lines.length);
     }
+    searchEntries = [...ruleIndex.values()].map(entry => ({ ...entry, searchText:plainText(`${entry.code} ${entry.title} ${entry.markdown}`), searchBody:plainText(entry.markdown).replace(/\s+/g,' ').trim() }));
   }
   function resolveImages(markdown, doc) {
     return markdown.replace(/!\[([^\]]*)\]\((?!https?:\/\/)([^)]+)\)/g, (_, alt, path) => `![${alt}](${rawBase()}${doc.path.slice(0,doc.path.lastIndexOf('/')+1)}${path.split('/').map(encodeURIComponent).join('/')})`);
@@ -107,6 +108,28 @@
     $('quick-close').focus();
   }
   function renderNav() {
+    if (query) {
+      const terms = query.split(/\s+/).filter(Boolean);
+      const hits = searchEntries.filter(entry => visibleForClass(entry.doc) && terms.every(term => entry.searchText.toLowerCase().includes(term))).map(entry => {
+        const text = entry.searchText.toLowerCase();
+        const score = entry.code.toLowerCase() === query ? 100 : entry.code.toLowerCase().startsWith(query) ? 70 : entry.title.toLowerCase().includes(query) ? 40 : text.includes(query) ? 20 : 0;
+        return { entry, score };
+      }).sort((a,b) => b.score-a.score || order.indexOf(a.entry.doc.id)-order.indexOf(b.entry.doc.id) || a.entry.code.localeCompare(b.entry.code,undefined,{numeric:true}));
+      els.list.replaceChildren();
+      for (const {entry} of hits.slice(0,100)) {
+        const matchAt=entry.searchBody.toLowerCase().indexOf(terms[0]);
+        const start=Math.max(0,matchAt-45);
+        const preview=entry.searchBody.slice(start,start+165) || entry.title;
+        const b = document.createElement('button'); b.type='button'; b.className='search-hit';
+        b.innerHTML=`<span class="search-hit-code">${escapeHTML(entry.code)} <small>${escapeHTML(entry.doc.title)}</small></span><span class="search-hit-preview">${start?'…':''}${escapeHTML(preview)}${entry.searchBody.length>start+165?'…':''}</span>`;
+        b.onclick=()=>choose(entry.doc.id,entry.code); els.list.append(b);
+      }
+      if (!hits.length) els.list.innerHTML='<p class="search-no-results">No matching rules. Try fewer words or a rule number.</p>';
+      if (hits.length>100) { const more=document.createElement('p'); more.className='search-more'; more.textContent=`Showing 100 of ${hits.length} rules. Narrow your search for more.`; els.list.append(more); }
+      $('section-count').textContent=`${hits.length} rules found`;
+      $('search-summary').hidden=false; $('search-summary').textContent=`${hits.length} matching rule${hits.length===1?'':'s'} for “${query}”`;
+      return;
+    }
     const docs = data.docs.filter(visibleForClass).filter(matches);
     if (els.sort.value === 'az') docs.sort((a,b) => a.title.localeCompare(b.title));
     else docs.sort((a,b) => order.indexOf(a.id) - order.indexOf(b.id));
@@ -159,6 +182,23 @@
       if (ruleIndex.has(code)) (strong.closest('p,li') || strong).dataset.ruleId = code;
     }
     linkRuleCitations(els.article);
+    if (query) {
+      const terms=query.split(/\s+/).filter(Boolean);
+      const walker=document.createTreeWalker(els.article,NodeFilter.SHOW_TEXT);
+      const nodes=[];
+      while(walker.nextNode()) if (!walker.currentNode.parentElement.closest('a,button,code,pre,script,style')) nodes.push(walker.currentNode);
+      for(const node of nodes){
+        const source=node.textContent, lower=source.toLowerCase(); let cursor=0, fragment=document.createDocumentFragment(), changed=false;
+        while(cursor<source.length){
+          let next=-1, length=0;
+          for(const term of terms){ const at=lower.indexOf(term,cursor); if(at!==-1&&(next===-1||at<next)){next=at;length=term.length;} }
+          if(next===-1)break;
+          fragment.append(document.createTextNode(source.slice(cursor,next)));
+          const mark=document.createElement('mark');mark.textContent=source.slice(next,next+length);fragment.append(mark);cursor=next+length;changed=true;
+        }
+        if(changed){fragment.append(document.createTextNode(source.slice(cursor)));node.replaceWith(fragment);}
+      }
+    }
     saveUrl();
   }
   function render() {
@@ -209,7 +249,8 @@
     finally { button.disabled=false; }
   }
   document.querySelectorAll('[data-class]').forEach(b=>b.onclick=()=>{vehicleClass=b.dataset.class;render();});
-  els.search.addEventListener('input',()=>{query=els.search.value.trim().toLowerCase();render();});
+  let searchTimer;
+  els.search.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{query=els.search.value.trim().toLowerCase();render();},120);});
   els.sort.onchange=render;
   $('update-open').onclick=()=>{ $('repo-url').value=`https://github.com/${data.repo}`; setStatus(''); els.dialog.showModal(); };
   $('update-submit').onclick=checkUpdates;
